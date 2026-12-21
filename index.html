@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SelePop">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff6ea;--card:#fff;--ink:#2b2140;--mut:#7a6f8f;--line:#f0dfcc;--a:#ff5fa2;--b:#ffd23f;--bad:#e5384f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fbf8f3;--card:#fff;--ink:#2b2140;--mut:#7a6f8f;--line:#ece3d8;--a:#ff5fa2;--b:#ffd23f;--bad:#e5384f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--card:#241c3d;--ink:#fff3e8;--mut:#b6aad2;--line:#392d5c;--bad:#ff6b80;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#17122a;--card:#241c3d;--ink:#fff3e8;--mut:#b6aad2;--line:#392d5c;--bad:#ff6b80;color-scheme:dark}
 *{box-sizing:border-box}
@@ -152,6 +152,20 @@ input[type=radio]{width:22px;height:22px;accent-color:var(--a);flex:none}
 .tr.sm{width:34px}.tr.sm .tl{width:34px;height:122px;background:rgba(255,255,255,.07);border:2px dashed rgba(255,255,255,.22);justify-content:flex-start;padding-top:12px;font-size:13px;cursor:default;filter:none}
 .tr.sm.lk .tl{opacity:.55}
 .tr.cur .nb{background:#fff;color:#2b2140;box-shadow:0 0 0 3px #ffd23f}
+.nmb{margin-top:8px;background:#fff;color:#2b2140;border:0;border-radius:99px;padding:5px 14px;font:600 15px Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+body{font-weight:400;line-height:1.5}
+h2{font-size:20px;margin:0 0 14px}
+.wrap{padding:16px 14px}.cols{gap:16px}
+.card{border-width:1px;border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(40,25,70,.05),0 8px 20px rgba(40,25,70,.04)}
+.btn{box-shadow:none;border-radius:12px;padding:10px 18px}.btn:active{box-shadow:none;transform:scale(.97)}.btn.sm{padding:6px 12px;font-size:14px}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 20%,var(--card)),color-mix(in srgb,var(--b) 28%,var(--card)));border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.stat{border-width:1px;box-shadow:none;border-radius:16px}.stat b{font-size:18px}
+.item,.day,.soon,details{border-bottom:1px solid var(--line)}
+.res{background:color-mix(in srgb,var(--a) 8%,transparent);font-size:18px}.res b{font-size:32px}
+.pk,.rw button,.seg button,.cell,input,select,textarea{border-width:1px}.seg button{border-radius:10px}
+.note{font-size:13px}.nmb{box-shadow:none;border:1px solid var(--line)}
+.logo{text-shadow:1px 2px 0 color-mix(in srgb,var(--b) 70%,transparent)}
+details.card{padding:6px 20px}details.card summary{padding:12px 0;font-size:17px}details.card>*:not(summary){margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -161,35 +175,28 @@ input[type=radio]{width:22px;height:22px;accent-color:var(--a);flex:none}
 
 <section id="inicio">
 <div class="cols">
-<div class="card hero full"><div class="mas" onclick="jump(1)" title="Tócame"></div><div><div class="bub" id="bub">¡Hola! Hoy vamos a por todas 💪</div><span class="streak" id="st"></span></div></div>
+<div class="card hero full"><div style="flex:none;text-align:center"><div class="mas" onclick="jump(1)" title="Tócame"></div><button class="nmb" id="mn" onclick="ren()" aria-label="Cambiar el nombre de tu compi"></button></div><div><div class="bub" id="bub">¡Hola! Hoy vamos a por todas 💪</div><span class="streak" id="st"></span></div></div>
 <div class="stats full">
 <a class="stat" href="#plan"><small>Próximo examen</small><b id="s1">–</b><span class="mut" id="s1b"></span></a>
 <a class="stat" href="#metas"><small>Objetivos de hoy</small><b id="s2">–</b><span class="mut" id="s2b"></span></a>
 <a class="stat" href="#foco"><small>Foco</small><b>▶ Ir</b><span class="mut">25 min a tope</span></a>
 </div>
-<div class="card"><h2>Personaliza tu rincón</h2>
-<label>Nombre de tu compi<input id="nm" maxlength="14" placeholder="Ponle un nombre" onchange="S.nm=this.value.trim();save();jump(1)"></label><p class="mut" style="margin:0">Elige a tu compi de estudio</p><div class="pick" id="pm"></div>
-<p class="mut" style="margin:0">Elige tu color</p><div class="pick" id="pc"></div>
-<button class="btn" id="mode" onclick="theme()">🌙 Modo noche</button></div>
-<div class="card"><h2>⚙️ Mi perfil y mis datos</h2>
-<label>Tu apodo (nunca tu nombre y apellidos)<input id="ni" maxlength="14" onchange="S.nick=this.value.trim();save();paint()"></label>
-<p class="note" style="margin:0 0 8px">Tus datos se guardan solo en este dispositivo. Para pasarlos a otro, genera un código y pégalo allí.</p>
-<div class="row" style="flex-wrap:wrap"><button class="btn" onclick="bk()">Generar código</button><button class="btn ghost" onclick="rs()">Restaurar código</button></div>
-<textarea id="bkt" style="min-height:70px" placeholder="Aquí aparece tu código de copia"></textarea>
-<div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn ghost" onclick="legal('p')">Privacidad</button><button class="btn ghost" onclick="legal('t')">Términos</button><button class="btn" style="background:var(--bad)" onclick="wipe()">Borrar todos mis datos</button></div></div>
-<div class="card full"><h2>🏅 Pase de recompensas</h2>
+<div class="card full"><h2>Pase de recompensas</h2>
 <div class="seg" id="pseg"><button onclick="pt='l';pfirst=1;pass()">Pase de nivel</button><button onclick="pt='s';pfirst=1;pass()">Pase de racha</button></div>
 <p class="note" id="pinf" style="margin:0 0 8px"></p>
 <div class="pass" id="pass"></div>
 <p class="note">Desliza hacia los lados. Toca una recompensa conseguida para ponértela.</p></div>
-<div class="card"><h2>🎽 Mi armario</h2><p class="note" style="margin:0 0 10px" id="nx"></p><div class="seg s5" id="rseg"></div><div class="rw" id="ra"></div><p class="note">Hay premios hasta el nivel 100 y los 365 días de racha: looks, movimientos, compis, fondos y colores.</p></div>
-<div class="card"><h2>Métodos que funcionan</h2>
-<details><summary>🍅 Pomodoro</summary><p>Estudia 25 minutos sin móvil y descansa 5. Cada cuatro rondas, haz un descanso largo.</p></details>
-<details><summary>🧠 Recuerdo activo</summary><p>Cierra los apuntes y escribe todo lo que recuerdes. Después corrige. Funciona mucho mejor que releer.</p></details>
-<details><summary>📆 Repaso espaciado</summary><p>Repasa cada tema al día siguiente, a los tres días, a la semana y a las dos semanas.</p></details>
-<details><summary>👶 Técnica Feynman</summary><p>Explica el tema como si se lo contaras a alguien de diez años. Donde te trabes, toca repasar.</p></details>
-<details><summary>📝 Simulacros con tiempo</summary><p>Haz exámenes de años anteriores con el reloj en marcha. Conocer el formato quita nervios.</p></details>
-<details><summary>🗺️ Esquemas de una página</summary><p>Resume cada tema en una hoja con flechas y colores. Si no cabe, aún no lo has entendido del todo.</p></details></div>
+<div class="card full"><h2>Mi compi</h2>
+<label>Nombre<input id="nm" maxlength="14" placeholder="Ponle un nombre" oninput="setNm(this.value)" onchange="jump(1)"></label>
+<p class="note" id="nx" style="margin:0 0 10px"></p>
+<div class="seg s5" id="rseg"></div><div class="rw" id="ra"></div>
+<button class="btn ghost" id="mode" onclick="theme()">🌙 Modo noche</button></div>
+<details class="card full"><summary>Ajustes y mis datos</summary>
+<label>Tu apodo (nunca tu nombre y apellidos)<input id="ni" maxlength="14" onchange="S.nick=this.value.trim();save();paint()"></label>
+<p class="note" style="margin:0 0 8px">Tus datos se guardan solo en este dispositivo. Para pasarlos a otro, genera un código y pégalo allí.</p>
+<div class="row" style="flex-wrap:wrap"><button class="btn" onclick="bk()">Generar código</button><button class="btn ghost" onclick="rs()">Restaurar código</button></div>
+<textarea id="bkt" style="min-height:70px" placeholder="Aquí aparece tu código de copia"></textarea>
+<div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="btn ghost" onclick="legal('p')">Privacidad</button><button class="btn ghost" onclick="legal('t')">Términos</button><button class="btn" style="background:var(--bad)" onclick="wipe()">Borrar todos mis datos</button></div></details>
 </div>
 </section>
 
@@ -216,29 +223,27 @@ input[type=radio]{width:22px;height:22px;accent-color:var(--a);flex:none}
 
 <section id="plan" hidden>
 <div class="cols">
-<div class="card full"><h2>🗓️ Calendario</h2>
+<div class="card full"><h2>Calendario</h2>
 <div class="calh"><button class="btn ghost" onclick="cmv(-1)" aria-label="Mes anterior">‹</button><h3 id="cml"></h3><button class="btn ghost" onclick="cmv(1)" aria-label="Mes siguiente">›</button></div>
 <div class="row" style="justify-content:space-between;flex-wrap:wrap;align-items:center"><button class="btn ghost" onclick="cmv(0)">Hoy</button><label class="chk" style="margin:0"><input type="checkbox" id="cx" onchange="S.cx=this.checked;save();cal()">Tachar los días que pasan</label></div>
 <div class="cal" id="cg"></div><div id="dp" style="margin-top:12px"></div>
 <p class="note">Toca un día para ver o añadir exámenes. En ordenador puedes arrastrar un examen a otro día.</p></div>
-<div class="card"><h2>📅 Mis exámenes</h2>
-<div class="row"><input id="en" placeholder="Asignatura" maxlength="30"><input id="ed" type="date"></div>
-<div class="row"><select id="el"><option value="1">Fácil</option><option value="2" selected>Normal</option><option value="3">Difícil</option></select><button class="btn" onclick="addEx()">Añadir</button></div>
-<div id="exl"></div></div>
-<div class="card"><h2>🧠 Tu plan de estudio</h2>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Mis exámenes</h2><button class="btn" onclick="eOpen(-1)">+ Añadir</button></div><div id="exl"></div></div>
+<div class="card"><h2>Tu plan de estudio</h2>
 <div class="row"><input id="hrs" type="number" min="1" max="500" value="3" oninput="plan()" aria-label="Horas"><select id="hm" onchange="plan()"><option value="d">horas al día</option><option value="t">horas en total</option></select></div>
 <div id="pl"></div></div>
 </div>
 </section>
 
 <section id="foco" hidden>
-<div class="card c" style="max-width:480px;margin:0 auto"><div class="mas" style="width:90px;margin:0 auto"></div><h2>⏱️ Foco y descansos</h2>
+<div class="card c" style="max-width:480px;margin:0 auto"><div class="mas" style="width:90px;margin:0 auto"></div><h2>Foco y descansos</h2>
 <div class="pick" id="pm2" style="justify-content:center"></div>
 <div class="ring" id="ring"><div class="inner"><div id="time">25:00</div><div id="phase"></div></div></div>
 <button class="btn" id="go" onclick="toggle()">▶ Empezar</button> <button class="btn ghost" onclick="reset()">↺ Reiniciar</button>
-<p class="mut">Cada foco completado te da 20 XP</p></div>
-<div class="card" style="max-width:480px;margin:14px auto 0"><h2>📈 Tu semana</h2><div class="chart" id="ch"></div><p class="note" id="chn"></p></div>
-<div class="card c" id="mu" style="max-width:480px;margin:14px auto 0"><h2>🎵 Tu música</h2>
+<div class="row" style="justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px"><label class="chk" style="margin:0"><input type="checkbox" id="snd" checked onchange="S.sn=this.checked;save()">Sonido al terminar cada ciclo</label><button class="btn ghost sm" onclick="chime(1,1)">🔔 Probar</button></div>
+<p class="note">Cada foco completado te da 20 XP</p></div>
+<div class="card" style="max-width:480px;margin:14px auto 0"><h2>Tu semana</h2><div class="chart" id="ch"></div><p class="note" id="chn"></p></div>
+<div class="card c" id="mu" style="max-width:480px;margin:14px auto 0"><h2>Tu música</h2>
 <label class="drop"><input type="file" accept="audio/*" multiple hidden onchange="mine(this)"><span>📁</span><b>Elegir música de mi dispositivo</b><small>Puedes escoger varias canciones y suenan una detrás de otra</small></label>
 <div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="mpb" onclick="mpl()">▶ Seguir</button><button class="btn ghost" onclick="nxt()">⏭ Siguiente</button><button class="btn ghost" onclick="mstop()">⏹ Quitar</button></div>
 <label>🔈 Volumen<input id="vol" type="range" min="5" max="100" value="55" oninput="vl(this.value)"></label>
@@ -246,14 +251,14 @@ input[type=radio]{width:22px;height:22px;accent-color:var(--a);flex:none}
 </section>
 
 <section id="metas" hidden>
-<div class="card" style="max-width:560px;margin:0 auto"><h2>🏆 Mis objetivos</h2>
+<div class="card" style="max-width:560px;margin:0 auto"><h2>Mis objetivos</h2>
 <div class="seg" id="seg"></div><div class="bar"><i id="pb"></i></div>
 <div class="row"><input id="gi" placeholder="Nuevo objetivo" maxlength="60"><button class="btn" onclick="addG()">Añadir</button></div>
 <div id="gl"></div></div>
 </section>
 
 <section id="estudio" hidden>
-<div class="seg" id="eseg" style="max-width:560px;margin:0 auto 14px"><button onclick="etab('p')">📝 Exámenes PAU</button><button onclick="etab('r')">🧠 Resumir</button><button onclick="etab('t')">🃏 Tarjetas</button></div>
+<div class="seg" id="eseg" style="max-width:560px;margin:0 auto 14px"><button onclick="etab('p')">PAU</button><button onclick="etab('r')">Resumir</button><button onclick="etab('t')">Tarjetas</button><button onclick="etab('m')">Métodos</button></div>
 <div class="card" id="ep" style="max-width:560px;margin:0 auto"><h2>Exámenes PAU de años anteriores</h2>
 <p class="note" style="margin:0 0 6px">No copio los exámenes aquí: cada comunidad los publica y se corrigen con sus criterios oficiales. Estos buscadores reúnen exámenes con soluciones. Comprueba siempre que sean de tu comunidad y de la convocatoria que buscas.</p>
 <a class="lk2" href="https://www.selectividad.academy/examenes" target="_blank" rel="noopener"><b>Selectividad Academy</b><small>Modelos oficiales resueltos de 17 comunidades, de 2020 a 2026</small></a>
@@ -272,6 +277,13 @@ input[type=radio]{width:22px;height:22px;accent-color:var(--a);flex:none}
 <div class="row"><input id="fq" placeholder="Pregunta" maxlength="120"><input id="fa" placeholder="Respuesta" maxlength="120"></div>
 <button class="btn" onclick="addF()">+ Añadir tarjeta</button>
 <div id="fs" style="margin-top:14px"></div></div>
+<div class="card" id="em" hidden style="max-width:560px;margin:0 auto"><h2>Métodos que funcionan</h2>
+<details><summary>🍅 Pomodoro</summary><p>Estudia 25 minutos sin móvil y descansa 5. Cada cuatro rondas, haz un descanso largo.</p></details>
+<details><summary>🧠 Recuerdo activo</summary><p>Cierra los apuntes y escribe todo lo que recuerdes. Después corrige. Funciona mucho mejor que releer.</p></details>
+<details><summary>📆 Repaso espaciado</summary><p>Repasa cada tema al día siguiente, a los tres días, a la semana y a las dos semanas.</p></details>
+<details><summary>👶 Técnica Feynman</summary><p>Explica el tema como si se lo contaras a alguien de diez años. Donde te trabes, toca repasar.</p></details>
+<details><summary>📝 Simulacros con tiempo</summary><p>Haz exámenes de años anteriores con el reloj en marcha. Conocer el formato quita nervios.</p></details>
+<details><summary>🗺️ Esquemas de una página</summary><p>Resume cada tema en una hoja con flechas y colores. Si no cabe, aún no lo has entendido del todo.</p></details></div>
 </section>
 <p class="note c" style="margin-top:18px"><a href="#" onclick="legal('p');return false" style="color:var(--mut)">Privacidad</a> · <a href="#" onclick="legal('t');return false" style="color:var(--mut)">Términos</a></p>
 </div>
@@ -286,6 +298,9 @@ input[type=radio]{width:22px;height:22px;accent-color:var(--a);flex:none}
 <button class="btn" onclick="gateOk()">Entrar</button></div></div>
 <div class="ov" id="lg" hidden><div class="box"><div id="lgt"></div><p><button class="btn" onclick="$('lg').hidden=true">Cerrar</button></p></div></div>
 
+<div class="ov" id="rnm" hidden><div class="box"><h2>Ponle nombre a tu compi</h2>
+<label>Nombre<input id="rn" maxlength="14" placeholder="Por ejemplo, Luna" onkeydown="if(event.key=='Enter')rnOk()"></label>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="rnOk()">Guardar</button><button class="btn ghost" onclick="$('rnm').hidden=true">Cancelar</button></div></div></div>
 <div class="ov" id="ee" hidden><div class="box"><h2 id="eet">Examen</h2>
 <label>Asignatura<input id="ean" maxlength="30"></label>
 <label>Fecha<input id="ead" type="date"></label>
@@ -333,7 +348,7 @@ const okr=r=>{const n=+r[4].slice(1);return r[4][0]=='l'?lv()>=n:(S.bs||0)>=n};
 const cd=c=>(c[0]=='l'?'Nivel ':'Racha ')+c.slice(1);
 const AC={chicle:['#ff5fa2','#ffd23f'],menta:['#12b896','#ffb703'],lavanda:['#8b5cf6','#ff8fab'],mandarina:['#ff7a1a','#3ab0ff']};
 const Q=['¡Hola! Hoy vamos a por todas 💪','Un pomodoro más y descansamos 🍅','Respira. Tú puedes con esto ✨','Cada repaso suma XP 🚀','¡Ese examen no sabe lo que le espera! 😎','Pequeños pasos, grandes notas 🌱'];
-let S={m:0,acc:'chicle',xp:0,th:'',ex:[],g:[],st:0,ld:'',nm:'',bs:0,un:[],eq:[],mv:'jump',bg:'',fc:[],ml:{},cv:0,cd:'',nick:'',cx:true};
+let S={m:0,acc:'chicle',xp:0,th:'',ex:[],g:[],st:0,ld:'',nm:'',bs:0,un:[],eq:[],mv:'jump',bg:'',fc:[],ml:{},cv:0,cd:'',nick:'',cx:true,sn:true};
 try{S={...S,...JSON.parse(localStorage.getItem('sp')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('sp',JSON.stringify(S))}catch(e){}};
 let bonus=0;{const t=ymd(new Date()),y=new Date();y.setDate(y.getDate()-1);if(S.ld!=t){S.st=S.ld==ymd(y)?S.st+1:1;S.ld=t;S.bs=Math.max(S.bs||0,S.st);S.xp+=10;bonus=1;save()}}
@@ -348,10 +363,9 @@ function hud(){const l=Math.floor(S.xp/100)+1;$('hud').innerHTML=`Nivel ${l}<spa
 function gain(n,msg){const l0=Math.floor(S.xp/100);S.xp+=n;save();hud();toast((msg||'')+' +'+n+' XP ✨'+(Math.floor(S.xp/100)>l0?' ¡Subes de nivel! 🎉':''));if(Math.floor(S.xp/100)>l0)burst();chkUn();rew();jump()}
 const dark=()=>S.th?S.th=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 function theme(){S.th=dark()?'light':'dark';save();paint()}
-function drawPick(){$('pm').innerHTML=M.map((m,i)=>i>3&&!S.un.includes('c'+i)?'':`<button class="pk ${i==S.m?'on':''}" onclick="S.m=${i};save();paint();jump(1)">${mascot(i)}${m[0]}</button>`).join('');
-$('pc').innerHTML=Object.keys(AC).filter(k=>!LOCKT.includes(k)||S.un.includes(k)).map(k=>`<button class="dot ${k==S.acc?'on':''}" style="background:linear-gradient(135deg,${AC[k][0]},${AC[k][1]})" onclick="S.acc='${k}';save();paint()" aria-label="Color ${k}"></button>`).join('')}
+function drawPick(){}
 function paint(){if(!AC[S.acc])S.acc='chicle';const r=document.documentElement;r.style.setProperty('--a',AC[S.acc][0]);r.style.setProperty('--b',AC[S.acc][1]);if(S.th)r.dataset.theme=S.th;
-document.querySelectorAll('.mas').forEach(e=>{e.innerHTML=mascot(S.m,S.eq);e.style.background=BG[S.bg]||'';e.style.borderRadius=S.bg?'50%':''});$('mode').textContent=dark()?'☀️ Modo día':'🌙 Modo noche';drawPick();hud();$('nm').value=S.nm;$('ni').value=S.nick||'';if(S.nick)$('bub').textContent='¡Hola, '+S.nick+'! Hoy vamos a por todas 💪';rew()}
+document.querySelectorAll('.mas').forEach(e=>{e.innerHTML=mascot(S.m,S.eq);e.style.background=BG[S.bg]||'';e.style.borderRadius=S.bg?'50%':''});$('mode').textContent=dark()?'☀️ Modo día':'🌙 Modo noche';drawPick();hud();$('nm').value=S.nm;$('mn').textContent=nm()+' ✏️';$('ni').value=S.nick||'';$('snd').checked=S.sn!==false;if(S.nick)$('bub').textContent='¡Hola, '+S.nick+'! Hoy vamos a por todas 💪';rew()}
 function dash(){const n=S.ex.map(e=>({...e,dl:days(e.d)})).filter(e=>e.dl>=0).sort((a,b)=>a.dl-b.dl)[0];
 $('s1').textContent=n?n.n:'Ninguno';$('s1b').textContent=n?(n.dl?'en '+n.dl+(n.dl==1?' día':' días'):'¡es hoy!'):'Añade uno en Plan';
 const g=S.g.filter(x=>x.p=='d'),k=g.filter(x=>x.k).length;$('s2').textContent=g.length?k+' de '+g.length:'0';$('s2b').textContent=g.length?(k==g.length?'¡Todo hecho! 🎉':'Te faltan '+(g.length-k)):'Pon tu primero'}
@@ -368,7 +382,7 @@ $('ra').innerHTML=FREE[rc].map(f=>[rc,...f]).concat(RW.filter(r=>r[0]==rc)).map(
 const nl=RW.find(r=>r[4][0]=='l'&&!U(r[1])),ns=RW.find(r=>r[4][0]=='s'&&!U(r[1]));
 $('nx').innerHTML=[nl&&`Por nivel: <b>${nl[3]}</b>, te faltan ${Math.max(0,(+nl[4].slice(1)-1)*100-S.xp)} XP`,ns&&`Por racha: <b>${ns[3]}</b>, te faltan ${Math.max(0,+ns[4].slice(1)-(S.bs||0))} días`].filter(Boolean).join('<br>')||'¡Lo has desbloqueado todo! 👑';pass()}
 const eqp=(t,id)=>{if(t=='a'){const sl=SL[id];S.eq=S.eq.includes(id)?S.eq.filter(x=>x!=id):[...S.eq.filter(x=>SL[x]!=sl),id]}else if(t=='m')S.mv=id;else if(t=='c')S.m=+id.slice(1);else if(t=='b')S.bg=id;else S.acc=id;save();paint();jump()};
-function etab(k){['p','r','t'].forEach((x,i)=>{$('e'+x).hidden=x!=k;$('eseg').children[i].classList.toggle('on',x==k)});if(k=='t')dk()}
+function etab(k){['p','r','t','m'].forEach((x,i)=>{$('e'+x).hidden=x!=k;$('eseg').children[i].classList.toggle('on',x==k)});if(k=='t')dk()}
 let fcur=-1,fshow=0;
 const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 function addF(){const q=$('fq').value.trim(),a=$('fa').value.trim();if(!q||!a){toast('Escribe pregunta y respuesta 🃏');return}S.fc.push({q,a,b:0,d:ymd(new Date())});$('fq').value=$('fa').value='';save();dk();gain(2,'Tarjeta creada')}
@@ -426,10 +440,10 @@ t:`<h2>Términos de uso</h2><p class="note">${UPD}</p><ul>
 function legal(k){$('lgt').innerHTML=LEG[k];$('lg').hidden=false;$('lg').scrollTop=0}
 function gateOk(){const a=document.querySelector('input[name=ag]:checked');if(!a||!$('gp').checked){toast('Elige tu edad y acepta las condiciones para entrar');return}
 S.cv=1;S.cd=ymd(new Date());S.nick=$('gn').value.trim();save();$('gate').hidden=true;paint()}
-const KEYS=['m','acc','xp','th','ex','g','st','ld','nm','bs','un','eq','mv','bg','fc','ml','nick','cx'];
+const KEYS=['m','acc','xp','th','ex','g','st','ld','nm','bs','un','eq','mv','bg','fc','ml','nick','cx','sn'];
 function bk(){$('bkt').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));toast('Código listo. Cópialo y guárdalo 📋')}
 function rs(){try{const o=JSON.parse(decodeURIComponent(escape(atob($('bkt').value.trim()))));if(!o||typeof o!='object'||Array.isArray(o))throw 0;
-KEYS.forEach(k=>{if(k in o)S[k]=o[k]});S.xp=Math.max(0,+S.xp||0);S.m=Math.min(8,Math.max(0,+S.m||0));S.bs=+S.bs||0;S.st=+S.st||0;S.cx=S.cx!==false;
+KEYS.forEach(k=>{if(k in o)S[k]=o[k]});S.xp=Math.max(0,+S.xp||0);S.m=Math.min(8,Math.max(0,+S.m||0));S.bs=+S.bs||0;S.st=+S.st||0;S.cx=S.cx!==false;S.sn=S.sn!==false;
 if(!['jump','spin','flip','wig','boing','rocket'].includes(S.mv))S.mv='jump';
 ['ex','g','un','eq','fc'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.ml||typeof S.ml!='object')S.ml={};
 S.ex=S.ex.filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&[1,2,3].includes(+e.lv));S.nick=String(S.nick||'').slice(0,14);S.nm=String(S.nm||'').slice(0,14);
@@ -464,6 +478,11 @@ h+=`<div class="tr${ic?' cur':''}${u?'':' lk'}"${ic||(!L&&r===fl)?' id="ptc"':''
 bx.innerHTML=h;const c=$('ptc');if(pfirst){if(c)bx.scrollLeft=c.offsetLeft-bx.clientWidth/2+c.offsetWidth/2;pfirst=0}else bx.scrollLeft=sl}
 function pk(t,id,c){if(mvd)return;if(S.un.includes(id))eqp(t,id);else toast('🔒 Se desbloquea en '+cd(c).toLowerCase())}
 (function(){const b=$('pass');let d=0,x=0,sl=0;b.addEventListener('mousedown',e=>{d=1;mvd=0;x=e.pageX;sl=b.scrollLeft;b.style.scrollSnapType='none'});addEventListener('mouseup',()=>{d=0;b.style.scrollSnapType='';setTimeout(()=>mvd=0,0)});b.addEventListener('mousemove',e=>{if(d){if(Math.abs(e.pageX-x)>5)mvd=1;b.scrollLeft=sl-(e.pageX-x)}})})();
+function setNm(v){S.nm=String(v).trim().slice(0,14);save();$('mn').textContent=nm()+' ✏️'}
+function ren(){$('rn').value=S.nm||'';$('rnm').hidden=false;setTimeout(()=>$('rn').focus(),50)}
+function rnOk(){setNm($('rn').value);$('nm').value=S.nm;$('rnm').hidden=true;jump(1);toast('¡Ahora se llama '+nm()+'! 🎉')}
+let CA;
+function chime(up,force){if(!force&&!$('snd').checked)return;try{CA=CA||new(window.AudioContext||window.webkitAudioContext)();CA.resume();const t=CA.currentTime;(up?[659,784,988,1319]:[988,784,659]).forEach((f,i)=>{const o=CA.createOscillator(),g=CA.createGain(),st=t+i*.17;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.2,st+.02);g.gain.exponentialRampToValueAtTime(.0001,st+1.2);o.connect(g);g.connect(CA.destination);o.start(st);o.stop(st+1.3)});if(navigator.vibrate)navigator.vibrate([180,90,180])}catch(e){}}
 const SEC=['inicio','notas','plan','foco','metas','estudio'];
 function route(){const h=SEC.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';SEC.forEach(s=>$(s).hidden=s!=h);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.s==h));if(h=='inicio')dash();scrollTo(0,0)}
 addEventListener('hashchange',route);
@@ -491,7 +510,7 @@ const base=0.6*b+0.4*p;$('acc').innerHTML=`<b>${f(Math.min(14,base+v))}</b><smal
 const days=d=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00')-t)/864e5)};
 function addEx(){const n=$('en').value.trim(),d=$('ed').value;if(!n||!d){toast('Pon asignatura y fecha 📅');return}S.ex.push({n,d,lv:+$('el').value});$('en').value='';save();exs();gain(5,'Examen añadido')}
 function ue(i,k,v){if(k=='n'&&!v.trim())return exs();if(k=='d'&&!v)return exs();S.ex[i][k]=k=='lv'?+v:v;save();exs()}
-function exs(){S.ex.sort((a,b)=>a.d<b.d?-1:1);$('exl').innerHTML=S.ex.length?S.ex.map((e,i)=>{const dl=days(e.d);return `<div class="ex"><input value="${esc(e.n)}" maxlength="30" aria-label="Asignatura" onchange="ue(${i},'n',this.value)"><input type="date" value="${e.d}" aria-label="Fecha" onchange="ue(${i},'d',this.value)"><div><select aria-label="Dificultad" onchange="ue(${i},'lv',this.value)">${['Fácil','Normal','Difícil'].map((t,j)=>`<option value="${j+1}"${e.lv==j+1?' selected':''}>${t}</option>`).join('')}</select></div><div><b class="badge">${dl>0?dl+(dl==1?' día':' días'):dl==0?'¡Hoy!':'Hecho'}</b><button class="x" aria-label="Quitar" onclick="S.ex.splice(${i},1);save();exs()">🗑️</button></div></div>`}).join(''):'<p class="mut">Añade tu primer examen y te preparo el plan 👆</p>';plan();dash();cal()}
+function exs(){S.ex.sort((a,b)=>a.d<b.d?-1:1);$('exl').innerHTML=S.ex.length?S.ex.map((e,i)=>{const dl=days(e.d);return `<div class="item"><span>${esc(e.n)}<br><small class="mut">${new Date(e.d+'T00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})} · ${['','Fácil','Normal','Difícil'][e.lv]}</small></span><b class="badge">${dl>0?dl+(dl==1?' día':' días'):dl==0?'¡Hoy!':'Hecho'}</b><button class="btn ghost sm" aria-label="Editar" onclick="eOpen(${i})">Editar</button></div>`}).join(''):'<p class="mut">Añade tu primer examen para ver aquí tu plan.</p>';plan();dash();cal()}
 const fh=h=>{const m=Math.round(h*12)*5,H=Math.floor(m/60),r=m%60;return (H?H+' h':'')+(H&&r?' ':'')+(r?r+' min':'')||'0'};
 function plan(){const H=+$('hrs').value||1,tot=$('hm').value=='t',t0=new Date();t0.setHours(0,0,0,0);
 const last=Math.max(0,...S.ex.map(e=>days(e.d)));if(last<2&&!S.ex.some(e=>days(e.d)>0)){$('pl').innerHTML='<p class="mut">Añade un examen futuro para ver tu plan 👆</p>';return}
@@ -517,8 +536,8 @@ function reset(){clearInterval(tm);tm=null;ph=0;left=MODES[md][0]*60;draw();$('g
 function modes(){$('pm2').innerHTML=MODES.map((m,i)=>`<button class="pk ${i==md?'on':''}" onclick="setMode(${i})">${m[0]} / ${m[1]} min</button>`).join('')}
 function setMode(i){md=i;reset();modes()}
 function toggle(){if(tm){clearInterval(tm);tm=null;left=Math.max(0,Math.round((endAt-Date.now())/1000));$('go').textContent='▶ Seguir';return}
-endAt=Date.now()+left*1000;$('go').textContent='⏸ Pausa';
-tm=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));draw();if(!left){clearInterval(tm);tm=null;const was=ph;ph=1-ph;left=MODES[md][ph]*60;draw();if(!was){const k=ymd(new Date());S.ml[k]=(S.ml[k]||0)+MODES[md][0];save();gain(20,'¡Foco completado! Descansa ☕');wk()}else{toast('¡Descanso terminado! Otra ronda 🔥');jump()}toggle()}},250)}
+try{CA=CA||new(window.AudioContext||window.webkitAudioContext)();CA.resume()}catch(e){}endAt=Date.now()+left*1000;$('go').textContent='⏸ Pausa';
+tm=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));draw();if(!left){clearInterval(tm);tm=null;const was=ph;ph=1-ph;left=MODES[md][ph]*60;draw();if(!was){const k=ymd(new Date());S.ml[k]=(S.ml[k]||0)+MODES[md][0];save();gain(20,'¡Foco completado! Descansa ☕');wk()}else{toast('¡Descanso terminado! Otra ronda 🔥');jump()}chime(!was);toggle()}},250)}
 
 addRow();addRow();addRow();addE();addE();addE();avg();ecal();acc();ntab('m');etab('p');exs();goals();setMode(0);paint();route();wk();if(S.cv!=1)$('gate').hidden=false;if(!chkUn()&&bonus)toast('🔥 Bonus diario: +10 XP');
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
